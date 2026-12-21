@@ -350,7 +350,7 @@ class ClassificationMetrics(Artifact):
                 f'Invalid row. Expected size: {len(self._categories)} got: {len(row)}'
             )
 
-        self._matrix[self._categories.index(row_category)] = {'row': row}
+        self._matrix[self._categories.index(row_category)] = {'row': list(row)}
         self.metadata['confusionMatrix'] = self._confusion_matrix
 
     def log_confusion_matrix_cell(

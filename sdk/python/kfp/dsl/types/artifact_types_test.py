@@ -44,6 +44,18 @@ class ArtifactsTest(unittest.TestCase):
             expected_json = json.load(json_file)
             self.assertEqual(expected_json, metrics.metadata)
 
+    def test_confusion_matrix_rows_are_independent(self):
+        metrics = dsl.ClassificationMetrics()
+        row = [0, 0]
+        metrics.log_confusion_matrix(['cat', 'dog'], [row, row])
+        metrics.log_confusion_matrix_cell('cat', 'dog', 3)
+
+        self.assertEqual(row, [0, 0])
+        self.assertEqual(
+            metrics.metadata['confusionMatrix']['rows'],
+            [{'row': [0, 3]}, {'row': [0, 0]}],
+        )
+
     def test_complex_metrics_bulk_loading(self):
         metrics = dsl.ClassificationMetrics()
         metrics.log_roc_curve(
